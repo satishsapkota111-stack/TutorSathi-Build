@@ -45,7 +45,7 @@ export default function AuthForm({ mode }: Props) {
   return <form className="auth-form" onSubmit={submit}>
     {isSignup && <>
       <label>Full name<input name="displayName" required minLength={2} maxLength={100} autoComplete="name" /></label>
-      <label>I'm joining as<select name="role" defaultValue="parent"><option value="parent">Parent / student (adult account)</option><option value="tutor">Tutor</option></select></label>
+      <label>I&apos;m joining as<select name="role" defaultValue="parent"><option value="parent">Parent / student (adult account)</option><option value="tutor">Tutor</option></select></label>
     </>}
     <label>Email address<input name="email" type="email" required autoComplete="email" maxLength={254} /></label>
     <label>Password<input name="password" type="password" required minLength={8} maxLength={128} autoComplete={isSignup ? "new-password" : "current-password"} /></label>
