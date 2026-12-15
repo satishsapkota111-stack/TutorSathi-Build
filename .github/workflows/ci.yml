@@ -18,7 +18,7 @@ jobs:
       - name: Dependency audit report
         run: |
           npm audit --json > npm-audit.json || true
-          node -e 'const a=require("./npm-audit.json"); for (const [name,v] of Object.entries(a.vulnerabilities||{})) console.log(name+": "+v.severity+"; fix="+JSON.stringify(v.fixAvailable))'
+          node -e 'const a=require("./npm-audit.json"); for (const [name,v] of Object.entries(a.vulnerabilities||{})) { const via=(v.via||[]).map(x=>typeof x==="string"?x:(x.title+" ["+x.range+"] "+(x.url||""))); console.log(name+": "+v.severity+"; range="+v.range+"; via="+via.join(" | ")+"; fix="+JSON.stringify(v.fixAvailable)); }'
       - name: Lint
         run: npm run lint
       - name: Type check
