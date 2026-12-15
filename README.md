@@ -1,5 +1,5 @@
-# TutorSathi temporary build mirror
+# TutorSathi — temporary build mirror
 
-This public repository contains only the audited web application source and CI workflow needed for cloud builds.
+This public repository is a temporary, minimal source mirror used only for isolated GitHub Actions builds. The private `TutorSathi` repository is canonical. Do not store secrets, database migrations, personal data, private documentation or operational records here.
 
-Canonical source of truth: the private `TutorSathi` repository. Do not add secrets, environment files, database migrations, user data, internal reports or private operations documentation here. Make changes in the private repository first, then mirror deliberately for a build. This repository is temporary and will be cleaned up or made private after the build phase.
+Builds run on pull requests or manual workflow dispatch. Source changes are developed and reviewed in the private repository first.

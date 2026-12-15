@@ -1,0 +1,8 @@
+export const demoTutors = [
+{id:"t1",name:"Aarav Sharma",initials:"AS",focus:"Mathematics & Science",subjects:["Mathematics","Science"],levels:["Secondary (6–10)","SEE preparation"],area:"Baneshwor",format:"Both",rate:700,experience:4,bio:"Step-by-step explanations, practice plans and patient support for school learners."},
+{id:"t2",name:"Nisha Karki",initials:"NK",focus:"English language & literature",subjects:["English"],levels:["Primary (1–5)","Secondary (6–10)"],area:"Lalitpur",format:"In person",rate:600,experience:5,bio:"Build confidence in reading, writing, grammar and communication."},
+{id:"t3",name:"Sujan Adhikari",initials:"SA",focus:"Physics and Mathematics",subjects:["Mathematics","Science"],levels:["SEE preparation","+2"],area:"Kirtipur",format:"Online",rate:850,experience:6,bio:"Concept-focused lessons with worked examples and exam preparation."},
+{id:"t4",name:"Prakriti Thapa",initials:"PT",focus:"Primary-level all-round tutor",subjects:["Mathematics","English","Science"],levels:["Primary (1–5)"],area:"Bhaktapur",format:"Both",rate:500,experience:3,bio:"Friendly, structured support that helps younger students enjoy learning."},
+{id:"t5",name:"Rohan Gurung",initials:"RG",focus:"Computer Science & Mathematics",subjects:["Computer Science","Mathematics"],levels:["+2","Bachelor"],area:"Boudha",format:"Online",rate:1000,experience:4,bio:"Programming fundamentals, problem solving and mathematics coaching."},
+{id:"t6",name:"Sanjita Rai",initials:"SR",focus:"Science and SEE preparation",subjects:["Science"],levels:["Secondary (6–10)","SEE preparation"],area:"Patan",format:"In person",rate:750,experience:7,bio:"Clear science explanations, revision plans and regular progress checks."}
+] as const;
