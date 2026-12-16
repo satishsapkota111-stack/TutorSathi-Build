@@ -1,7 +1,5 @@
 name: TutorSathi CI
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -14,9 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Dependency audit report
+        run: |
+          npm audit --json > npm-audit.json || true
+          node -e 'const a=require("./npm-audit.json"); for (const [name,v] of Object.entries(a.vulnerabilities||{})) { const via=(v.via||[]).map(x=>typeof x==="string"?x:(x.title+" ["+x.range+"] "+(x.url||""))); console.log(name+": "+v.severity+"; range="+v.range+"; via="+via.join(" | ")+"; fix="+JSON.stringify(v.fixAvailable)); }'
       - name: Lint
         run: npm run lint
       - name: Type check
