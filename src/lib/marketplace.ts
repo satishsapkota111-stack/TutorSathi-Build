@@ -33,8 +33,8 @@ export async function getApprovedTutors(): Promise<{ configured: boolean; tutors
   if (error || !data) return { configured: true, tutors: [] };
 
   const tutors = data.map((row) => {
-    const links = (row.tutor_subjects ?? []) as Array<{ level: string; subjects: { name: string } | null }>;
-    const subjects = [...new Set(links.map((link) => link.subjects?.name).filter((name): name is string => Boolean(name)))];
+    const links = (row.tutor_subjects ?? []) as unknown as Array<{ level: string; subjects: Array<{ name: string }> | null }>;
+    const subjects = [...new Set(links.flatMap((link) => link.subjects?.map((subject) => subject.name) ?? []))];
     const levels = [...new Set(links.map((link) => link.level))];
     const name = row.public_name || "Tutor";
     const areas = row.service_areas ?? [];
