@@ -3,14 +3,14 @@ import {useState,type FormEvent} from "react";
 import {useRouter} from "next/navigation";
 import {createClient} from "@/lib/supabase/client";
 
-type Profile={id:string;public_name:string;headline:string;bio:string;experience_years:number;service_areas:string[];lesson_format:string;hourly_rate_npr:number|null;moderation_status:string;tutor_subjects:Array<{level:string;subjects:{name:string}|null}>}|null;
+type Profile={id:string;public_name:string;headline:string;bio:string;experience_years:number;service_areas:string[];lesson_format:string;hourly_rate_npr:number|null;moderation_status:string;tutor_subjects:Array<{level:string;subjects:Array<{name:string}>|null}>}|null;
 type Request={id:string;level:string;preferred_area:string;lesson_format:string;budget_max_npr:number|null;learning_goals:string;subjects:{name:string}|null};
 type Props={profile:Profile;requests:Request[];appliedIds:string[]};
 const allSubjects=["Mathematics","Science","English","Computer Science","Nepali","Social Studies","Accountancy","Economics","Physics","Chemistry","Biology"];
 const allLevels=["Primary (1–5)","Secondary (6–10)","SEE preparation","+2","Bachelor"];
 export default function TutorWorkspace({profile,requests,appliedIds}:Props){
  const router=useRouter();
- const existingSubjects=profile?.tutor_subjects?.map(x=>x.subjects?.name).filter((x):x is string=>Boolean(x))??[];
+ const existingSubjects=[...new Set(profile?.tutor_subjects?.flatMap(x=>x.subjects?.map(subject=>subject.name)??[])??[])];
  const [name,setName]=useState(profile?.public_name??"");
  const [headline,setHeadline]=useState(profile?.headline??"");
  const [bio,setBio]=useState(profile?.bio??"");
@@ -30,7 +30,7 @@ export default function TutorWorkspace({profile,requests,appliedIds}:Props){
    const {data:{user}}=await supabase.auth.getUser();
    if(!user)throw new Error("Sign in again to save your tutor profile.");
    const {data:account}=await supabase.from("profiles").select("role").eq("id",user.id).single();
-   if(account.role!=="tutor")throw new Error("A tutor account is required.");
+   if(account?.role!=="tutor")throw new Error("A tutor account is required.");
    const payload={user_id:user.id,public_name:name.trim(),headline:headline.trim(),bio:bio.trim(),experience_years:Number(experience),service_areas:areas.split(",").map(x=>x.trim()).filter(Boolean).slice(0,12),lesson_format:format,hourly_rate_npr:rate?Number(rate):null};
    const {data:existing,error:lookupError}=await supabase.from("tutor_profiles").select("id").eq("user_id",user.id).maybeSingle();
    if(lookupError)throw lookupError;
@@ -51,7 +51,8 @@ export default function TutorWorkspace({profile,requests,appliedIds}:Props){
  }
  async function apply(event:FormEvent<HTMLFormElement>,requestId:string){
   event.preventDefault();setApplicationBusy(requestId);setApplicationError("");
-  const form=new FormData(event.currentTarget);const supabase=createClient();
+  const formElement=event.currentTarget;const form=new FormData(formElement);const supabase=createClient();
+  if(!supabase){setApplicationError("Account connection is unavailable.");setApplicationBusy("");return;}
   try{
    const {data:{user}}=await supabase.auth.getUser();if(!user)throw new Error("Sign in again.");
    const {error:insertError}=await supabase.from("request_applications").insert({request_id:requestId,tutor_user_id:user.id,proposed_hourly_rate_npr:Number(form.get("rate")),message:String(form.get("message")??"").trim()});
